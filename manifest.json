@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Meu Baixador de Vídeos",
+  "version": "0.8.0",
+  "description": "Detecta vídeos tocados na aba (MP4, HLS e DASH) e baixa em MP4.",
+  "homepage_url": "https://github.com/Mattt2049/Video-Download-Relper",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    },
+    "default_title": "Meu Baixador de Vídeos",
+    "default_popup": "painel.html"
+  },
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "storage",
+    "offscreen",
+    "scripting",
+    "sidePanel",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "side_panel": {
+    "default_path": "painel.html"
+  },
+  "options_page": "painel.html?tela=config",
+  "host_permissions": ["<all_urls>"]
+}

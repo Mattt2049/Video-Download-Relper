@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-texto="padrao" data-tamanho="medio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu Baixador de Vídeos</title>
+    <link rel="stylesheet" href="painel.css" />
+  </head>
+  <body>
+    <main id="conteudo">
+      <!-- Tela principal: downloads em andamento + vídeos da aba -->
+      <section id="tela-videos" class="tela">
+        <section id="secao-downloads" hidden>
+          <h2>Downloads</h2>
+          <ul id="lista-downloads" class="lista"></ul>
+        </section>
+        <p id="vazio" class="aviso" hidden>
+          Nenhum vídeo detectado nesta aba. Dê play no vídeo; ele aparece aqui sozinho.
+        </p>
+        <ul id="lista" class="lista"></ul>
+      </section>
+
+      <!-- Histórico de downloads -->
+      <section id="tela-historico" class="tela" hidden>
+        <div class="bloco">
+          <div class="titulo-bloco">
+            <h2>Histórico</h2>
+            <button type="button" id="limpar-historico" class="botao">Limpar histórico</button>
+          </div>
+          <p id="historico-vazio" class="aviso" hidden>Nenhum download no histórico.</p>
+          <ul id="lista-historico" class="lista"></ul>
+        </div>
+      </section>
+
+      <!-- Configurações -->
+      <section id="tela-config" class="tela" hidden>
+        <form id="form-config">
+          <div class="bloco">
+            <h2>Histórico</h2>
+            <label class="opcao"><input type="checkbox" name="mostrarConcluidos" /> Mostrar downloads concluídos no painel</label>
+            <label class="opcao"><input type="checkbox" name="lembrarHistorico" /> Lembrar histórico</label>
+            <label class="opcao">
+              <input type="number" name="diasHistorico" min="1" max="3650" class="numero" />
+              Esquecer histórico de downloads após X dias
+            </label>
+          </div>
+
+          <div class="bloco">
+            <h2>Aparência</h2>
+            <fieldset>
+              <legend>Prévia de mídia</legend>
+              <label class="opcao"><input type="radio" name="previa" value="nenhuma" /> Desabilitada</label>
+              <label class="opcao"><input type="radio" name="previa" value="video" /> Prévia curta em vídeo (ao passar o mouse; MP4 direto)</label>
+              <label class="opcao"><input type="radio" name="previa" value="imagem" /> Imagem</label>
+            </fieldset>
+            <fieldset>
+              <legend>Tema</legend>
+              <label class="opcao"><input type="radio" name="tema" value="sistema" /> Sistema</label>
+              <label class="opcao"><input type="radio" name="tema" value="escuro" /> Escuro</label>
+              <label class="opcao"><input type="radio" name="tema" value="claro" /> Claro</label>
+            </fieldset>
+            <fieldset>
+              <legend>Tamanho da janela (pop-up)</legend>
+              <label class="opcao"><input type="radio" name="tamanho" value="pequeno" /> Pequeno</label>
+              <label class="opcao"><input type="radio" name="tamanho" value="medio" /> Médio</label>
+              <label class="opcao"><input type="radio" name="tamanho" value="grande" /> Grande</label>
+            </fieldset>
+            <fieldset>
+              <legend>Tamanho do texto</legend>
+              <label class="opcao"><input type="radio" name="texto" value="padrao" /> Padrão</label>
+              <label class="opcao"><input type="radio" name="texto" value="grande" /> Grande</label>
+              <label class="opcao"><input type="radio" name="texto" value="muito-grande" /> Muito grande</label>
+            </fieldset>
+            <fieldset>
+              <legend>Posição do painel</legend>
+              <label class="opcao"><input type="radio" name="posicao" value="popup" /> Mostrar em pop-up</label>
+              <label class="opcao"><input type="radio" name="posicao" value="lateral" /> Mostrar na barra lateral</label>
+            </fieldset>
+          </div>
+
+          <div class="bloco">
+            <h2>Comportamento</h2>
+            <label class="opcao"><input type="checkbox" name="menuDireito" /> Acessar comandos clicando com o botão direito na página</label>
+            <fieldset>
+              <legend>Ordem dos vídeos</legend>
+              <label class="opcao"><input type="radio" name="ordem" value="inteligente" /> Inteligente (recomendado)</label>
+              <label class="opcao"><input type="radio" name="ordem" value="recentes" /> Mais recentes primeiro</label>
+              <label class="opcao"><input type="radio" name="ordem" value="antigos" /> Mais antigos primeiro</label>
+            </fieldset>
+          </div>
+
+          <div class="bloco">
+            <h2>Controles</h2>
+            <div class="pilha">
+              <button type="button" id="recarregar" class="botao">Recarregar extensão</button>
+              <button type="button" id="redefinir" class="botao">Redefinir configurações</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Ajuda -->
+      <section id="tela-sem-video" class="tela" hidden>
+        <div class="bloco">
+          <h2>Não apareceu o vídeo?</h2>
+          <ol class="texto-ajuda">
+            <li>Dê play no vídeo e espere alguns segundos: a extensão só enxerga o que o site baixa.</li>
+            <li>Já estava tocando antes de instalar/recarregar a extensão? Recarregue a página (F5) e dê play de novo.</li>
+            <li>Apareceu "só vídeo, sem som"? Deixe tocar mais um pouco: o áudio às vezes chega depois.</li>
+            <li>Netflix, Disney+, Prime e similares usam DRM: não dá para baixar.</li>
+            <li>Transmissões ao vivo ainda não são suportadas.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="tela-ajuda" class="tela" hidden>
+        <div class="bloco">
+          <h2>Ajuda</h2>
+          <ul class="texto-ajuda">
+            <li><strong>Baixar</strong>: baixa na qualidade escolhida e converte para MP4.</li>
+            <li><strong>▾ ao lado de Baixar</strong>: baixar só o áudio (M4A) ou copiar o endereço.</li>
+            <li><strong>Lápis</strong>: muda o nome do arquivo. <strong>×</strong>: tira o vídeo da lista.</li>
+            <li><strong>Lixeira</strong>: limpa a lista desta aba e os downloads terminados.</li>
+            <li><strong>Último botão</strong>: alterna entre pop-up e barra lateral.</li>
+            <li>Se o Chrome fechar no meio de um download, ele continua de onde parou.</li>
+          </ul>
+          <button type="button" id="abrir-leia-me" class="botao">Abrir o LEIA-ME</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <button type="button" class="icone" data-tela="tela-config" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
+      </button>
+      <span class="espaco"></span>
+      <button type="button" class="botao" data-tela="tela-sem-video">Sem vídeo?</button>
+      <button type="button" class="icone" data-tela="tela-historico" title="Histórico" aria-label="Histórico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>
+      </button>
+      <button type="button" class="icone" id="abrir-pasta" title="Abrir a pasta de downloads" aria-label="Abrir a pasta de downloads">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+      </button>
+      <button type="button" class="icone" id="limpar-lista" title="Limpar a lista desta aba" aria-label="Limpar a lista desta aba">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>
+      </button>
+      <button type="button" class="icone" data-tela="tela-ajuda" title="Ajuda" aria-label="Ajuda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01" /></svg>
+      </button>
+      <button type="button" class="icone" id="alternar-posicao" title="Abrir na barra lateral" aria-label="Alternar entre pop-up e barra lateral">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></svg>
+      </button>
+    </footer>
+
+    <!-- Cartão de um vídeo detectado -->
+    <template id="modelo-cartao">
+      <li class="cartao">
+        <div class="capa">
+          <svg class="sem-imagem" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <img alt="" referrerpolicy="no-referrer" hidden />
+          <span class="duracao" hidden></span>
+        </div>
+        <div class="corpo">
+          <div class="topo">
+            <span class="selo"></span>
+            <span class="nome"></span>
+            <input type="text" class="editar-nome" aria-label="Nome do arquivo" hidden />
+            <button type="button" class="ocultar" title="Tirar da lista" aria-label="Tirar da lista">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <span class="detalhes"></span>
+          <div class="acoes">
+            <button type="button" class="icone renomear" title="Renomear" aria-label="Renomear">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" /></svg>
+            </button>
+            <select class="qualidade" aria-label="Formato e qualidade"></select>
+            <span class="espaco"></span>
+            <div class="grupo-baixar">
+              <button type="button" class="acao">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+                <span class="rotulo-acao">Baixar</span>
+              </button>
+              <button type="button" class="mais" aria-haspopup="menu" aria-expanded="false" aria-label="Mais opções de download">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+              </button>
+              <div class="menu" role="menu" hidden>
+                <button type="button" role="menuitem" data-opcao="audio">Baixar só o áudio (M4A)</button>
+                <button type="button" role="menuitem" data-opcao="copiar">Copiar endereço</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </template>
+
+    <!-- Download em andamento -->
+    <template id="modelo-download">
+      <li class="cartao download">
+        <div class="corpo">
+          <div class="topo">
+            <span class="nome"></span>
+            <button type="button" class="botao retomar" hidden>Retomar</button>
+            <button type="button" class="botao cancelar" hidden>Cancelar</button>
+          </div>
+          <progress max="1" value="0"></progress>
+          <span class="detalhes"></span>
+        </div>
+      </li>
+    </template>
+
+    <!-- Item do histórico -->
+    <template id="modelo-historico">
+      <li class="cartao historico">
+        <div class="corpo">
+          <div class="topo">
+            <span class="nome"></span>
+            <button type="button" class="botao mostrar">Mostrar na pasta</button>
+            <button type="button" class="ocultar remover" title="Remover do histórico" aria-label="Remover do histórico">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <span class="detalhes"></span>
+        </div>
+      </li>
+    </template>
+
+    <script type="module" src="painel.js"></script>
+  </body>
+</html>

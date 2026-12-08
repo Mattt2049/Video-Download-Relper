@@ -1,0 +1,379 @@
+/* Painel da extensão: o mesmo arquivo serve o pop-up e a barra lateral.
+   Cores em variáveis: o tema (claro/escuro) só troca os valores. */
+
+:root {
+  --fundo: #1b1b20;
+  --cartao: #25252b;
+  --campo: #2e2e35;
+  --borda: #3b3b44;
+  --texto: #e8e8ec;
+  --suave: #a0a0ab;
+  --destaque: #2ea043;
+  --destaque-forte: #238636;
+  --texto-destaque: #fff;
+  --erro: #f85149;
+  --foco: #58a6ff;
+}
+
+:root[data-tema="claro"] {
+  --fundo: #f3f4f6;
+  --cartao: #fff;
+  --campo: #f6f8fa;
+  --borda: #d0d7de;
+  --texto: #1f2328;
+  --suave: #59636e;
+  --destaque: #1a7f37;
+  --destaque-forte: #116329;
+  --erro: #cf222e;
+  --foco: #0969da;
+}
+
+:root[data-texto="padrao"] { font-size: 13px; }
+:root[data-texto="grande"] { font-size: 15px; }
+:root[data-texto="muito-grande"] { font-size: 17px; }
+
+* { box-sizing: border-box; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100vh;
+  font: 1rem/1.4 system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  color-scheme: dark;
+}
+
+:root[data-tema="claro"] body { color-scheme: light; }
+
+/* Pop-up: o Chrome usa o tamanho do conteúdo (máximo 800×600). Barra lateral/aba: ocupa tudo. */
+:root[data-tamanho="pequeno"] body { width: 380px; height: 480px; }
+:root[data-tamanho="medio"] body { width: 480px; height: 560px; }
+:root[data-tamanho="grande"] body { width: 600px; height: 600px; }
+
+#conteudo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+[hidden] { display: none !important; }
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.aviso { margin: 8px 2px; color: var(--suave); }
+
+.lista {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button, select, input { font: inherit; color: inherit; }
+
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- botões ---------- */
+
+.botao, .icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--campo);
+  cursor: pointer;
+}
+
+.icone { width: 32px; padding: 0; }
+
+.botao:hover, .icone:hover { border-color: var(--suave); }
+
+.botao:disabled { opacity: 0.6; cursor: default; }
+
+/* botão do rodapé da tela aberta (ex.: histórico) fica verde */
+[aria-pressed="true"] {
+  border-color: var(--destaque);
+  background: var(--destaque);
+  color: var(--texto-destaque);
+}
+
+/* ---------- cartão de vídeo ---------- */
+
+.cartao {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--cartao);
+}
+
+.capa {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--campo);
+  color: var(--suave);
+}
+
+:root[data-previa="nenhuma"] .capa { display: none; }
+
+.capa .sem-imagem { width: 28px; height: 28px; fill: currentColor; stroke: none; }
+
+.capa img, .capa video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.duracao {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.selo {
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 0 4px;
+  border: 1px solid var(--foco);
+  border-radius: 3px;
+  color: var(--foco);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.nome {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.editar-nome {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--foco);
+  border-radius: 4px;
+  background: var(--campo);
+}
+
+.ocultar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--suave);
+  cursor: pointer;
+}
+
+.ocultar:hover { background: var(--campo); color: var(--texto); }
+.ocultar svg { width: 14px; height: 14px; }
+
+.detalhes {
+  color: var(--suave);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.cartao.com-erro .detalhes { color: var(--erro); }
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.espaco { flex: 1; }
+
+.qualidade {
+  min-height: 30px;
+  max-width: 14rem;
+  padding: 0 6px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--campo);
+  font-size: 0.9rem;
+}
+
+/* Baixar ▾ */
+.grupo-baixar {
+  position: relative;
+  display: inline-flex;
+}
+
+.acao, .mais {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  border: 0;
+  background: var(--destaque);
+  color: var(--texto-destaque);
+  cursor: pointer;
+}
+
+.acao { padding: 0 12px; border-radius: 15px 0 0 15px; font-weight: 600; }
+.mais { padding: 0 6px; border-left: 1px solid rgb(0 0 0 / 0.25); border-radius: 0 15px 15px 0; }
+.acao:hover:not(:disabled), .mais:hover:not(:disabled) { background: var(--destaque-forte); }
+.acao:disabled, .mais:disabled { opacity: 0.55; cursor: default; }
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  display: grid;
+  min-width: 13rem;
+  padding: 4px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--cartao);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.menu button {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover { background: var(--campo); }
+
+/* ---------- downloads e histórico ---------- */
+
+.download .topo, .historico .topo { align-items: center; }
+.download .nome, .historico .nome { -webkit-line-clamp: 1; }
+
+progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--destaque);
+}
+
+/* ---------- configurações e ajuda ---------- */
+
+.bloco {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--cartao);
+}
+
+.titulo-bloco {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.titulo-bloco h2 { margin: 0; }
+
+fieldset { margin: 8px 0 0; padding: 0; border: 0; }
+legend { margin-bottom: 2px; padding: 0; font-weight: 700; }
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.opcao input { accent-color: var(--destaque); }
+
+.numero {
+  width: 5rem;
+  padding: 3px 6px;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  background: var(--campo);
+}
+
+.pilha { display: grid; justify-items: start; gap: 6px; }
+
+.texto-ajuda { margin: 0 0 10px; padding-left: 1.3rem; }
+.texto-ajuda li { margin-bottom: 4px; }
+
+/* ---------- rodapé ---------- */
+
+.rodape {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--borda);
+  background: var(--fundo);
+}
+
+/* Barra lateral estreita: capa em cima do texto */
+@media (max-width: 360px) {
+  .cartao { flex-direction: column; }
+  .capa { width: 100%; }
+}
