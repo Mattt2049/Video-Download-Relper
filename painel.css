@@ -28,6 +28,14 @@
   --foco: #0969da;
 }
 
+/* Cor de destaque (botões, botão do rodapé ativo, selos). Branco sobre o destaque: contraste ≥ 5:1. */
+:root[data-cor="roxo"] { --destaque: #8250df; --destaque-forte: #6639ba; --realce: #a371f7; }
+:root[data-cor="verde"] { --destaque: #1a7f37; --destaque-forte: #116329; --realce: #3fb950; }
+:root[data-cor="azul"] { --destaque: #0969da; --destaque-forte: #0550ae; --realce: #58a6ff; }
+:root[data-tema="claro"][data-cor="roxo"] { --realce: #8250df; }
+:root[data-tema="claro"][data-cor="verde"] { --realce: #1a7f37; }
+:root[data-tema="claro"][data-cor="azul"] { --realce: #0969da; }
+
 :root[data-texto="padrao"] { font-size: 13px; }
 :root[data-texto="grande"] { font-size: 15px; }
 :root[data-texto="muito-grande"] { font-size: 17px; }
@@ -186,9 +194,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   flex-shrink: 0;
   margin-top: 2px;
   padding: 0 4px;
-  border: 1px solid var(--foco);
+  border: 1px solid var(--realce);
   border-radius: 3px;
-  color: var(--foco);
+  color: var(--realce);
   font-size: 0.7rem;
   font-weight: 700;
   line-height: 1.5;
@@ -305,6 +313,13 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 
 .menu button:hover { background: var(--campo); }
+.menu [aria-checked="true"] { color: var(--realce); font-weight: 700; }
+
+/* Menu do botão ★ abre para cima (está no rodapé) */
+.grupo-favorita { position: relative; }
+.menu.acima { top: auto; bottom: calc(100% + 4px); left: 0; right: auto; min-width: 9rem; }
+#favorita svg { color: var(--realce); }
+.numero.largo { width: auto; }
 
 /* ---------- downloads e histórico ---------- */
 

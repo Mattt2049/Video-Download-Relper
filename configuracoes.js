@@ -9,12 +9,16 @@ export const PADRAO = {
   // Aparência
   previa: "imagem", // "nenhuma" | "video" | "imagem"
   tema: "sistema", // "sistema" | "escuro" | "claro"
+  cor: "roxo", // cor de destaque: "roxo" | "verde" | "azul"
   tamanho: "medio", // largura do pop-up: "pequeno" | "medio" | "grande"
   texto: "padrao", // "padrao" | "grande" | "muito-grande"
   posicao: "popup", // "popup" | "lateral" (painel lateral do Chrome, dividindo a tela com o site)
   // Comportamento
   menuDireito: true, // comandos no menu do botão direito
   ordem: "inteligente", // "inteligente" | "recentes" | "antigos"
+  // Qualidade escolhida automaticamente em cada vídeo: "" = melhor, "menor", ou a altura ("720").
+  // Se o vídeo não tiver essa altura, vale a mais próxima abaixo dela.
+  qualidadeFavorita: "",
 };
 
 export async function lerConfiguracoes() {

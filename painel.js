@@ -57,6 +57,8 @@ function aplicarAparencia() {
   const escuro = config.tema === "escuro" || (config.tema === "sistema" && temaDoSistema.matches);
   raiz.dataset.tema = escuro ? "escuro" : "claro";
   raiz.dataset.texto = config.texto;
+  raiz.dataset.cor = config.cor;
+  $("#rotulo-favorita").textContent = rotuloFavorita(config.qualidadeFavorita);
   raiz.dataset.previa = config.previa;
   raiz.dataset.tamanho = modo === "popup" ? config.tamanho : "livre";
   $("#alternar-posicao").title = modo === "lateral" ? "Abrir como pop-up" : "Abrir na barra lateral";
@@ -153,13 +155,54 @@ function juntarAudioSeparado(cartoes) {
   for (const a of audios) a.marcar("só áudio");
 }
 
+// ---------- qualidade favorita (botão ★ do rodapé) ----------
+
+const OPCOES_FAVORITA = ["", "2160", "1440", "1080", "720", "540", "480", "360", "240", "menor"];
+const rotuloFavorita = (valor) => (valor === "" ? "Melhor" : valor === "menor" ? "Menor" : `${valor}p`);
+
+// Qual opção do vídeo corresponde à favorita. As qualidades vêm da maior para a menor; a altura sai
+// do rótulo ("720p"). Sem a altura exata, vale a maior abaixo dela; se não houver, a menor de todas.
+function escolherFavorita(qualidades) {
+  const favorita = config.qualidadeFavorita;
+  if (!favorita) return "";
+  const comAltura = qualidades
+    .map((q) => ({ id: q.id, altura: Number(q.rotulo.match(/^(\d+)p$/)?.[1] ?? 0) }))
+    .filter((q) => q.altura);
+  if (!comAltura.length) return "";
+  if (favorita === "menor") return comAltura.at(-1).id;
+  return (comAltura.find((q) => q.altura <= Number(favorita)) ?? comAltura.at(-1)).id;
+}
+
+function montarMenuFavorita() {
+  const menu = $("#menu-favorita");
+  menu.replaceChildren(
+    ...OPCOES_FAVORITA.map((valor) => {
+      const opcao = Object.assign(document.createElement("button"), { type: "button", textContent: rotuloFavorita(valor) });
+      opcao.setAttribute("role", "menuitemradio");
+      opcao.setAttribute("aria-checked", String(config.qualidadeFavorita === valor));
+      opcao.addEventListener("click", () => salvarConfiguracao("qualidadeFavorita", valor));
+      return opcao;
+    })
+  );
+  $("#config-favorita").replaceChildren(...OPCOES_FAVORITA.map((valor) => new Option(rotuloFavorita(valor), valor)));
+}
+
+$("#favorita").addEventListener("click", (evento) => {
+  evento.stopPropagation();
+  const menu = $("#menu-favorita");
+  fecharMenus(menu);
+  montarMenuFavorita();
+  menu.hidden = !menu.hidden;
+  $("#favorita").setAttribute("aria-expanded", String(!menu.hidden));
+});
+
 // ---------- cartão de vídeo ----------
 
 function fecharMenus(exceto) {
   for (const menu of document.querySelectorAll(".menu")) {
     if (menu === exceto) continue;
     menu.hidden = true;
-    menu.parentElement.querySelector(".mais").setAttribute("aria-expanded", "false");
+    menu.parentElement.querySelector("[aria-expanded]")?.setAttribute("aria-expanded", "false");
   }
 }
 document.addEventListener("click", () => fecharMenus());
@@ -280,11 +323,14 @@ function criarCartao(item, indice, info) {
     if (exame?.duracao) cartao.duracao = exame.duracao;
     const qualidades = exame?.qualidades ?? [];
     if (qualidades.length > 1) {
+      const favorita = escolherFavorita(qualidades); // ★ marca a que bate com a qualidade favorita
       seletor.replaceChildren(
         new Option("MP4 · melhor qualidade", ""),
-        ...qualidades.map((x) => new Option(`MP4 · ${x.rotulo} · ~${formatarTamanho(x.bytes)}`, x.id))
+        ...qualidades.map(
+          (x) => new Option(`${x.id === favorita ? "★ " : ""}MP4 · ${x.rotulo} · ~${formatarTamanho(x.bytes)}`, x.id)
+        )
       );
-      seletor.value = qualidadesEscolhidas.get(item.url) ?? "";
+      seletor.value = qualidadesEscolhidas.get(item.url) ?? favorita; // escolha feita à mão vence
     } else if (qualidades.length === 1) {
       seletor.replaceChildren(new Option(`MP4 · ${qualidades[0].rotulo}`, ""));
     }
@@ -582,6 +628,7 @@ chrome.tabs.onUpdated.addListener((tabId, mudanca) => {
 
 // ---------- início ----------
 
+montarMenuFavorita();
 aplicarAparencia();
 mostrarTela(parametros.get("tela") === "config" ? "tela-config" : "tela-videos");
 await desenharVideos(true);

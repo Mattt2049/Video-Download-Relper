@@ -199,8 +199,12 @@ function textoDoBadge(quantosVideos) {
   return quantosVideos ? String(quantosVideos) : "";
 }
 
+// Cor do badge = cor de destaque escolhida nas configurações (mais escura quando há downloads na fila).
+const CORES_BADGE = { roxo: ["#8250df", "#6639ba"], verde: ["#1a7f37", "#116329"], azul: ["#0969da", "#0550ae"] };
+let corDoBadge = CORES_BADGE.roxo;
+
 async function atualizarBadges() {
-  await chrome.action.setBadgeBackgroundColor({ color: totalEmAndamento ? "#0969da" : "#1a7f37" });
+  await chrome.action.setBadgeBackgroundColor({ color: corDoBadge[totalEmAndamento ? 1 : 0] });
   await chrome.action.setBadgeText({ text: textoDoBadge(0) }); // abas sem vídeo detectado
   const sessao = await chrome.storage.session.get(null);
   for (const [chave, lista] of Object.entries(sessao)) {
@@ -611,6 +615,8 @@ let posicaoAtual = "popup"; // guardada aqui porque o menu do botão direito pre
 async function aplicarConfiguracoes() {
   const config = await lerConfig();
   posicaoAtual = config.posicao;
+  corDoBadge = CORES_BADGE[config.cor] ?? CORES_BADGE.roxo;
+  atualizarBadges();
   const lateral = config.posicao === "lateral";
   // Sem pop-up definido, o clique no ícone abre o painel lateral.
   await chrome.action.setPopup({ popup: lateral ? "" : "painel.html" });

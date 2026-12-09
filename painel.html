@@ -60,6 +60,12 @@
               <label class="opcao"><input type="radio" name="tema" value="claro" /> Claro</label>
             </fieldset>
             <fieldset>
+              <legend>Cor de destaque</legend>
+              <label class="opcao"><input type="radio" name="cor" value="roxo" /> Roxo</label>
+              <label class="opcao"><input type="radio" name="cor" value="verde" /> Verde</label>
+              <label class="opcao"><input type="radio" name="cor" value="azul" /> Azul</label>
+            </fieldset>
+            <fieldset>
               <legend>Tamanho da janela (pop-up)</legend>
               <label class="opcao"><input type="radio" name="tamanho" value="pequeno" /> Pequeno</label>
               <label class="opcao"><input type="radio" name="tamanho" value="medio" /> Médio</label>
@@ -81,6 +87,10 @@
           <div class="bloco">
             <h2>Comportamento</h2>
             <label class="opcao"><input type="checkbox" name="menuDireito" /> Acessar comandos clicando com o botão direito na página</label>
+            <label class="opcao">
+              Qualidade favorita
+              <select name="qualidadeFavorita" id="config-favorita" class="numero largo"></select>
+            </label>
             <fieldset>
               <legend>Ordem dos vídeos</legend>
               <label class="opcao"><input type="radio" name="ordem" value="inteligente" /> Inteligente (recomendado)</label>
@@ -133,6 +143,14 @@
       <button type="button" class="icone" data-tela="tela-config" title="Configurações" aria-label="Configurações">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
       </button>
+      <div class="grupo-favorita">
+        <button type="button" class="botao" id="favorita" aria-haspopup="menu" aria-expanded="false"
+          title="Qualidade favorita: já vem escolhida em cada vídeo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z" /></svg>
+          <span id="rotulo-favorita">Melhor</span>
+        </button>
+        <div class="menu acima" id="menu-favorita" role="menu" hidden></div>
+      </div>
       <span class="espaco"></span>
       <button type="button" class="botao" data-tela="tela-sem-video">Sem vídeo?</button>
       <button type="button" class="icone" data-tela="tela-historico" title="Histórico" aria-label="Histórico">

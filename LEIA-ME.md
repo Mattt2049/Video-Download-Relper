@@ -15,7 +15,15 @@ histórico, renomear, baixar só o áudio, menu do botão direito e Vimeo em mod
 | ✏️ Lápis | Muda o nome do arquivo antes de baixar (Enter salva, Esc cancela) |
 | Seletor | Formato e qualidade, com tamanho estimado |
 | **Baixar ▾** | Baixar; na setinha: baixar só o áudio (M4A) ou copiar o endereço |
-| Rodapé | Configurações · Sem vídeo? · Histórico · Pasta de downloads · Limpar lista · Ajuda · Pop-up ↔ barra lateral |
+| Rodapé | Configurações · ★ Qualidade favorita · Sem vídeo? · Histórico · Pasta de downloads · Limpar lista · Ajuda · Pop-up ↔ barra lateral |
+
+**Qualidade favorita (★):** o botão ao lado das configurações define a qualidade que já vem escolhida
+em cada vídeo (Melhor, 2160p … 240p, Menor). Se o vídeo não tiver essa altura, vale a maior abaixo dela
+(favorita 480p num vídeo com 720p e 360p → 360p). A opção correspondente aparece com ★ no seletor; uma
+escolha feita à mão no cartão vence a favorita.
+
+**Cor de destaque:** roxo (padrão), verde ou azul, em Configurações → Aparência. Vale para botões, selos e
+badge do ícone. O roxo `#8250df` dá contraste 5:1 com o texto branco.
 
 **Barra lateral:** o último botão do rodapé (ou Configurações → Posição do painel) troca entre pop-up e
 barra lateral (`chrome.sidePanel`). Na barra lateral o painel fica aberto ao lado do site e acompanha a aba
