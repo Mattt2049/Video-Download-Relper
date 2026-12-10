@@ -76,3 +76,14 @@ que permitem assistir offline.
 
 Código aberto sob a [GPL-3.0](../LICENSE). Inclui o FFmpeg e o ffmpeg.wasm; detalhes em
 [lib/LICENCAS.md](../lib/LICENCAS.md).
+
+## Em memória do Luck
+
+<div align="center">
+<img src="../imagens/mascote-luck.svg" alt="Luck, o mascote: um gato branco e fofo com máscara chocolate, olhos azuis e coleira roxa" height="220">
+&nbsp;&nbsp;&nbsp;
+<img src="../imagens/luck.jpg" alt="Foto do Luck, gato branco de pelo longo com máscara chocolate e olhos azuis, olhando para a câmera" height="220">
+
+<sub>O Luck viveu uns 18 anos e foi o primeiro gato da minha atual geração de gatos.<br>
+O mascote da extensão foi desenhado a partir dele: a máscara chocolate, os olhos azuis e o rabo escuro e fofo.</sub>
+</div>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 240 260" role="img" aria-label="Luck, the mascot: a fluffy white cat with a chocolate mask, blue eyes and a dark fluffy tail, wearing a purple collar with a download tag.">
+  <defs>
+    <radialGradient id="mascara" cx="0.5" cy="0.55" r="0.6">
+      <stop offset="0" stop-color="#2e1f19"/>
+      <stop offset="0.65" stop-color="#3f2b22"/>
+      <stop offset="1" stop-color="#7a5643"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#d6ecf8"/>
+      <stop offset="0.6" stop-color="#9cc6e2"/>
+      <stop offset="1" stop-color="#5f8fb5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- tapete de crochê -->
+  <g opacity="0.9">
+    <ellipse cx="120" cy="238" rx="104" ry="18" fill="#5b5560"/>
+    <ellipse cx="120" cy="236" rx="88" ry="13" fill="#a9b0bd"/>
+    <ellipse cx="120" cy="236" rx="60" ry="8" fill="none" stroke="#8d95a3" stroke-width="2" stroke-dasharray="4 5"/>
+  </g>
+
+  <!-- rabo -->
+  <path d="M158 228c34 4 56-14 54-42-1-16-10-28-20-34" fill="none" stroke="#7a5643" stroke-width="30" stroke-linecap="round"/>
+  <path d="M158 228c34 4 56-14 54-42-1-16-10-28-20-34" fill="none" stroke="#3a2820" stroke-width="25" stroke-linecap="round"/>
+  <path d="M188 150c8 2 14 8 16 16" fill="none" stroke="#5a3f31" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- corpo -->
+  <path d="M64 230c-8-42 6-82 56-86 50 4 64 44 56 86z" fill="#fbf8f3" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M156 168c12 8 18 24 18 40-8 4-16 0-18-10-2-10 0-20 0-30z" fill="#a27a62" opacity="0.9"/>
+
+  <!-- patas -->
+  <g>
+    <rect x="88" y="178" width="26" height="58" rx="13" fill="#8a6450" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="126" y="178" width="26" height="58" rx="13" fill="#8a6450" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M88 178h26v10c-8 4-18 4-26 0z" fill="#fbf8f3"/>
+    <path d="M126 178h26v10c-8 4-18 4-26 0z" fill="#fbf8f3"/>
+    <ellipse cx="101" cy="231" rx="16" ry="10" fill="#ffffff" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="139" cy="231" rx="16" ry="10" fill="#ffffff" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M95 234v-4M101 235v-5M107 234v-4M133 234v-4M139 235v-5M145 234v-4" stroke="#d9cfc6" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- peitoral fofo -->
+  <path d="M74 150c6 18 14 26 22 30 6-6 10-6 14 2 6-8 14-8 20 0 4-8 8-8 14-2 8-4 16-12 22-30z" fill="#ffffff" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- coleira roxa com plaquinha -->
+  <path d="M78 150c26 14 58 14 84 0l2 10c-28 15-60 15-88 0z" fill="#8250df"/>
+  <circle cx="120" cy="174" r="12" fill="#6639ba" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M120 167v10M115.5 173l4.5 4.5 4.5-4.5M114.5 181h11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- orelhas -->
+  <path d="M58 82c-4-30 2-52 10-62 14 8 32 22 40 36z" fill="#fbf8f3" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M182 82c4-30-2-52-10-62-14 8-32 22-40 36z" fill="#fbf8f3" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M66 70c-2-18 2-32 6-38 9 6 19 14 24 22z" fill="#e9b7b4"/>
+  <path d="M174 70c2-18-2-32-6-38-9 6-19 14-24 22z" fill="#e9b7b4"/>
+  <path d="M68 20c-5 6-8 12-9 20l12-6c-1-6-1-10-3-14zM172 20c5 6 8 12 9 20l-12-6c1-6 1-10 3-14z" fill="#6b4a3a"/>
+
+  <!-- cabeça com bochechas fofas -->
+  <path d="M120 44c44 0 76 26 78 64 6 4 10 10 8 16-6-2-10-2-12 0 0 26-32 42-74 42s-74-16-74-42c-2-2-6-2-12 0-2-6 2-12 8-16 2-38 34-64 78-64z" fill="#fbf8f3" stroke="#d6c9bc" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- máscara chocolate -->
+  <path d="M120 66c-10 0-16 8-18 16-14-4-34 2-40 18-4 14 2 24 12 30 4 18 22 30 46 30s42-12 46-30c10-6 16-16 12-30-6-16-26-22-40-18-2-8-8-16-18-16z" fill="url(#mascara)"/>
+  <!-- risquinho branco da testa -->
+  <path d="M120 60c-6 6-9 14-8 24 3 2 5 2 8 6 3-4 5-4 8-6 1-10-2-18-8-24z" fill="#fbf8f3"/>
+
+  <!-- olhos -->
+  <g>
+    <ellipse cx="94" cy="110" rx="17" ry="16" fill="#ffffff"/>
+    <ellipse cx="146" cy="110" rx="17" ry="16" fill="#ffffff"/>
+    <circle cx="95" cy="110" r="14" fill="url(#iris)"/>
+    <circle cx="145" cy="110" r="14" fill="url(#iris)"/>
+    <ellipse cx="96" cy="111" rx="4.5" ry="8" fill="#1d1512"/>
+    <ellipse cx="144" cy="111" rx="4.5" ry="8" fill="#1d1512"/>
+    <circle cx="90" cy="104" r="4" fill="#ffffff"/>
+    <circle cx="140" cy="104" r="4" fill="#ffffff"/>
+    <circle cx="100" cy="117" r="1.8" fill="#ffffff" opacity="0.8"/>
+    <circle cx="150" cy="117" r="1.8" fill="#ffffff" opacity="0.8"/>
+  </g>
+
+  <!-- nariz, boca e queixo -->
+  <path d="M112 128h16c0 6-5 10-8 10s-8-4-8-10z" fill="#1d1512"/>
+  <path d="M120 138v5M120 143c-3 5-9 5-11 1M120 143c3 5 9 5 11 1" fill="none" stroke="#a88472" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="120" cy="153" rx="9" ry="5" fill="#8a6450" opacity="0.7"/>
+
+  <!-- bigodes -->
+  <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.95">
+    <path d="M100 134c-22-2-44 2-62 8M100 139c-20 2-40 10-54 20M102 130c-22-8-42-8-60-4"/>
+    <path d="M140 134c22-2 44 2 62 8M140 139c20 2 40 10 54 20M138 130c22-8 42-8 60-4"/>
+  </g>
+  <g stroke="#d8d0c8" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M62 136c-10 2-18 4-24 6M66 148c-8 4-14 7-20 11M44 126c-2 0-4 0-2 0"/>
+    <path d="M178 136c10 2 18 4 24 6M174 148c8 4 14 7 20 11"/>
+  </g>
+</svg>

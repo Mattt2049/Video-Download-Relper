@@ -376,6 +376,22 @@ legend { margin-bottom: 2px; padding: 0; font-weight: 700; }
 .texto-ajuda { margin: 0 0 10px; padding-left: 1.3rem; }
 .texto-ajuda li { margin-bottom: 4px; }
 
+.sobre h2 { margin-top: 0; }
+.sobre-topo { display: flex; align-items: center; gap: 12px; }
+.sobre-topo p { margin: 0; line-height: 1.5; }
+.sobre a { color: var(--realce); }
+.homenagem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--borda);
+}
+.homenagem img { flex: none; width: 120px; height: auto; border-radius: 8px; }
+.homenagem figcaption { line-height: 1.5; color: var(--suave); }
+.homenagem strong { display: block; margin-bottom: 4px; color: var(--texto); }
+
 /* ---------- rodapé ---------- */
 
 .rodape {

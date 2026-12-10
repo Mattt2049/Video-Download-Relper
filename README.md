@@ -188,6 +188,17 @@ Found a site that doesn't work, or have an idea?
 [GPL-3.0](LICENSE). Bundles FFmpeg (`@ffmpeg/core`, GPL-2.0-or-later) and ffmpeg.wasm (MIT); versions
 and source links are in [lib/LICENCAS.md](lib/LICENCAS.md).
 
+## In memory of Luck
+
+<div align="center">
+<img src="imagens/mascote-luck.svg" alt="Luck, the mascot: a fluffy white cat with a chocolate mask, blue eyes and a purple collar" height="220">
+&nbsp;&nbsp;&nbsp;
+<img src="imagens/luck.jpg" alt="Photo of Luck, a long-haired white cat with a chocolate mask and blue eyes, looking up at the camera" height="220">
+
+<sub>Luck lived to about 18 and was the first cat of my current generation of cats.<br>
+The extension's mascot is drawn after him: the chocolate mask, the blue eyes and the dark, fluffy tail.</sub>
+</div>
+
 <div align="center">
 <br>
 <sub>Made in Brazil · If it saved you time, a ⭐ helps other people find it.</sub>

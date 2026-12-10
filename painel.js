@@ -599,6 +599,7 @@ $("#limpar-lista").addEventListener("click", async () => {
 });
 $("#alternar-posicao").addEventListener("click", () => trocarPosicao(modo === "lateral" ? "popup" : "lateral"));
 $("#abrir-leia-me").addEventListener("click", () => chrome.tabs.create({ url: chrome.runtime.getURL("LEIA-ME.md") }));
+$("#versao").textContent = `v${chrome.runtime.getManifest().version}`;
 
 // ---------- atualizações ao vivo ----------
 
