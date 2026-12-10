@@ -1,6 +1,6 @@
 # Video-Download-Relper
 
-[🇺🇸 Read in English](../README.md)
+<a href="../README.md"><img src="https://img.shields.io/badge/Read_in-English-8250df?style=flat-square&labelColor=2a1458" alt="Read in English"></a>
 
 **Baixe vídeos da maioria dos sites direto no Chrome. Grátis, sem limites e sem cadastro.**
 

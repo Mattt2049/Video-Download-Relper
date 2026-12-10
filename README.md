@@ -1,6 +1,6 @@
 <div align="center">
 
-<sub>🇧🇷 <a href="docs/README.pt-BR.md"><b>Leia em português</b></a></sub>
+<a href="docs/README.pt-BR.md"><img src="https://img.shields.io/badge/Leia_em-portugu%C3%AAs-8250df?style=flat-square&labelColor=2a1458" alt="Leia em português"></a>
 
 <br><br>
 
@@ -190,5 +190,5 @@ and source links are in [lib/LICENCAS.md](lib/LICENCAS.md).
 
 <div align="center">
 <br>
-<sub>Made in Brazil 🇧🇷 · If it saved you time, a ⭐ helps other people find it.</sub>
+<sub>Made in Brazil · If it saved you time, a ⭐ helps other people find it.</sub>
 </div>
