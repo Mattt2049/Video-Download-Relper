@@ -15,6 +15,7 @@ const modo = chrome.extension.getViews({ type: "popup" }).includes(window)
   : parametros.has("tela") || parametros.has("aba")
     ? "pagina"
     : "lateral";
+document.documentElement.dataset.modo = modo;
 
 const lista = $("#lista");
 const vazio = $("#vazio");
@@ -453,7 +454,7 @@ function textoDoDownload(download, posicao) {
     baixando: `Baixando · ${pedacos}`,
     convertendo: `Convertendo · ${Math.round((download.fracao ?? 0) * 100)}%`,
     salvando: "Salvando o arquivo…",
-    concluido: "Concluído ✓",
+    concluido: "Concluído ✓ · o Luck trouxe 🐾",
     cancelado: "Cancelado",
     erro: `Erro: ${download.mensagem}`,
   };
@@ -517,8 +518,8 @@ async function atualizarDownloads() {
 async function desenharHistorico() {
   const { historico = [] } = await chrome.storage.local.get("historico");
   $("#historico-vazio").hidden = historico.length > 0;
-  $("#historico-vazio").textContent = config.lembrarHistorico
-    ? "Nenhum download no histórico."
+  $("#historico-vazio-texto").textContent = config.lembrarHistorico
+    ? "Nada por aqui ainda. O Luck guarda aqui tudo o que você baixar."
     : "O histórico está desligado nas configurações.";
   const itens = await Promise.all(
     historico.map(async (entrada) => {

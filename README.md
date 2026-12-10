@@ -18,7 +18,7 @@ in the quality you choose. No account, no paywall, no download limits.
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-6639ba?style=for-the-badge&labelColor=2a1458)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest_V3-a371f7?style=for-the-badge&labelColor=2a1458)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
 
-[Install](#install-in-one-minute) · [Features](#why-people-use-it) · [FAQ](#faq) · [How it works inside](LEIA-ME.md)
+[Install](#install-in-one-minute) · [Features](#why-people-use-it) · [FAQ](#faq) · [Meet Luck](#in-memory-of-luck) · [How it works inside](LEIA-ME.md)
 
 </div>
 
@@ -30,7 +30,7 @@ in the quality you choose. No account, no paywall, no download limits.
     <img src="docs/assets/panel-light.png" alt="The extension panel listing three videos found on a page, each with its thumbnail, title, duration, quality picker and a purple Download button." width="440">
   </picture>
 </p>
-<p align="center"><sub>Every video on the page, with its real title, thumbnail and length. The interface is in Portuguese.</sub></p>
+<p align="center"><sub>Every video on the page, with its real title, thumbnail and length. Luck keeps watch from the corner. The interface is in Portuguese.</sub></p>
 
 ## How it works
 
@@ -80,7 +80,7 @@ A queue with speed and time left. If Chrome closes, it picks up where it stopped
 <td valign="top">
 
 **Private by design**<br>
-Everything runs in your browser. No servers, no tracking, no data sent anywhere.
+Everything runs in your browser. No servers, no tracking, no data sent anywhere. Only Luck is watching.
 
 </td>
 </tr>
@@ -96,7 +96,7 @@ The extension is not on the Chrome Web Store yet, so you load it by hand:
 1. **[Download the ZIP](https://github.com/Mattt2049/Video-Download-Relper/archive/refs/heads/main.zip)** and unzip it
 2. Open `chrome://extensions` and turn on **Developer mode** (top right)
 3. Click **Load unpacked** and pick the unzipped folder
-4. Open a page with a video, press play and click the purple icon
+4. Open a page with a video, press play and click Luck's icon (the cat with the purple button)
 
 Built and tested on Chrome. It should also work on other Chromium browsers, such as Edge and Brave.
 

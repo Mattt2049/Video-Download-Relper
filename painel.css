@@ -60,6 +60,32 @@ body {
 :root[data-tamanho="medio"] body { width: 480px; height: 560px; }
 :root[data-tamanho="grande"] body { width: 600px; height: 600px; }
 
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--cartao);
+}
+.cabecalho .marca { font-weight: 700; }
+.cabecalho .lema { color: var(--suave); font-size: 0.9rem; }
+/* Na barra lateral o Chrome já mostra o nome e o ícone. */
+:root[data-modo="lateral"] .cabecalho { display: none; }
+
+.vazio {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 24px auto 8px;
+  max-width: 300px;
+  text-align: center;
+}
+.vazio .aviso { margin: 0; }
+.vazio-titulo { margin: 8px 0 0; font-weight: 700; font-size: 1.05rem; }
+.vazio.pequeno { margin: 12px auto; }
+.vazio.pequeno img { opacity: 0.9; }
+
 #conteudo {
   flex: 1;
   overflow-y: auto;

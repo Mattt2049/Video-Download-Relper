@@ -2,6 +2,8 @@
 
 <a href="../README.md"><img src="https://img.shields.io/badge/Read_in-English-8250df?style=flat-square&labelColor=2a1458" alt="Read in English"></a>
 
+<p align="center"><img src="../imagens/mascote-luck.svg" alt="Luck, o mascote: gato branco e fofo com máscara chocolate, olhos azuis e coleira roxa" height="160"><br><sub>Com o <a href="#em-memória-do-luck">Luck</a> de mascote</sub></p>
+
 **Baixe vídeos da maioria dos sites direto no Chrome. Grátis, sem limites e sem cadastro.**
 
 Deu play, clicou, baixou. A extensão encontra o vídeo da página e salva em MP4 no seu computador,
@@ -27,7 +29,7 @@ Funciona com vídeos comuns (MP4), com os vídeos "em pedaços" usados pela maio
 1. Clique no botão verde **Code → Download ZIP** e descompacte o arquivo
 2. No Chrome, abra `chrome://extensions` e ligue o **Modo do desenvolvedor**
 3. Clique em **Carregar sem compactação** e escolha a pasta descompactada
-4. Abra um vídeo, dê play e clique no ícone roxo
+4. Abra um vídeo, dê play e clique no ícone do Luck (o gato com o botão roxo)
 
 ## Perguntas frequentes
 

@@ -1,4 +1,4 @@
-# Meu Baixador de Vídeos (v0.8)
+# Video-Download-Relper (v0.9)
 
 Vídeos diretos (MP4), streams HLS (`.m3u8`) e DASH (`.mpd`), com conversão para MP4 pelo FFmpeg dentro
 do navegador. Etapa 7: escolha de qualidade, arquivos grandes gravados no disco e fila de downloads.
@@ -6,6 +6,8 @@ Depois: retomada de downloads interrompidos, ícone próprio, nome com a qualida
 v0.7: cada vídeo aparece com título, capa (thumbnail) e duração.
 v0.8: painel novo (tema escuro/claro, cartões, rodapé com ícones), barra lateral ou pop-up, configurações,
 histórico, renomear, baixar só o áudio, menu do botão direito e Vimeo em modo `playlist.json`.
+v0.9: o Luck vira o mascote e o ícone da extensão (`imagens/`), com cabeçalho no pop-up, lista vazia e
+histórico ilustrados e a homenagem em Ajuda → Sobre. O nome passa a ser Video-Download-Relper.
 
 ## Painel (v0.8)
 

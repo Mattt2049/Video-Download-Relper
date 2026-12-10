@@ -626,10 +626,10 @@ async function aplicarConfiguracoes() {
   if (config.menuDireito) {
     chrome.contextMenus.create({
       id: "abrir-painel",
-      title: "Meu Baixador: ver vídeos desta página",
+      title: "Video-Download-Relper: ver vídeos desta página",
       contexts: ["page", "video", "audio", "link", "image"],
     });
-    chrome.contextMenus.create({ id: "baixar-video", title: "Meu Baixador: baixar este vídeo", contexts: ["video", "audio"] });
+    chrome.contextMenus.create({ id: "baixar-video", title: "Video-Download-Relper: baixar este vídeo", contexts: ["video", "audio"] });
   }
   await esquecerHistoricoAntigo(config);
 }

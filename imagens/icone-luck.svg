@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Video-Download-Relper: Luck the cat with a purple download button">
+  <defs>
+    <radialGradient id="mascara" cx="0.5" cy="0.55" r="0.6">
+      <stop offset="0" stop-color="#2e1f19"/>
+      <stop offset="0.65" stop-color="#3f2b22"/>
+      <stop offset="1" stop-color="#6b4a3a"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#d6ecf8"/>
+      <stop offset="0.6" stop-color="#9cc6e2"/>
+      <stop offset="1" stop-color="#5f8fb5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- cabeça do Luck (mesmo desenho do mascote, recortado e ampliado) -->
+  <g transform="translate(-19 6) scale(0.56)" stroke-linejoin="round">
+    <path d="M58 82c-4-30 2-52 10-62 14 8 32 22 40 36z" fill="#fbf8f3" stroke="#bfae9e" stroke-width="5"/>
+    <path d="M182 82c4-30-2-52-10-62-14 8-32 22-40 36z" fill="#fbf8f3" stroke="#bfae9e" stroke-width="5"/>
+    <path d="M66 70c-2-18 2-32 6-38 9 6 19 14 24 22z" fill="#e9b7b4"/>
+    <path d="M174 70c2-18-2-32-6-38-9 6-19 14-24 22z" fill="#e9b7b4"/>
+    <path d="M68 20c-5 6-8 12-9 20l12-6c-1-6-1-10-3-14zM172 20c5 6 8 12 9 20l-12-6c1-6 1-10 3-14z" fill="#6b4a3a"/>
+    <path d="M120 44c44 0 76 26 78 64 6 4 10 10 8 16-6-2-10-2-12 0 0 26-32 42-74 42s-74-16-74-42c-2-2-6-2-12 0-2-6 2-12 8-16 2-38 34-64 78-64z" fill="#fbf8f3" stroke="#bfae9e" stroke-width="5"/>
+    <path d="M120 66c-10 0-16 8-18 16-14-4-34 2-40 18-4 14 2 24 12 30 4 18 22 30 46 30s42-12 46-30c10-6 16-16 12-30-6-16-26-22-40-18-2-8-8-16-18-16z" fill="url(#mascara)"/>
+    <path d="M120 60c-6 6-9 14-8 24 3 2 5 2 8 6 3-4 5-4 8-6 1-10-2-18-8-24z" fill="#fbf8f3"/>
+    <ellipse cx="94" cy="110" rx="17" ry="16" fill="#ffffff"/>
+    <ellipse cx="146" cy="110" rx="17" ry="16" fill="#ffffff"/>
+    <circle cx="95" cy="110" r="14" fill="url(#iris)"/>
+    <circle cx="145" cy="110" r="14" fill="url(#iris)"/>
+    <ellipse cx="96" cy="111" rx="4.5" ry="8" fill="#1d1512"/>
+    <ellipse cx="144" cy="111" rx="4.5" ry="8" fill="#1d1512"/>
+    <circle cx="90" cy="104" r="4" fill="#ffffff"/>
+    <circle cx="140" cy="104" r="4" fill="#ffffff"/>
+    <path d="M112 128h16c0 6-5 10-8 10s-8-4-8-10z" fill="#1d1512"/>
+    <path d="M120 138v5M120 143c-3 5-9 5-11 1M120 143c3 5 9 5 11 1" fill="none" stroke="#a88472" stroke-width="2.5" stroke-linecap="round"/>
+    <g class="bigodes" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M100 134c-22-2-40 2-54 8M100 139c-18 2-34 8-46 16"/>
+      <path d="M140 134c22-2 40 2 54 8M140 139c18 2 34 8 46 16"/>
+    </g>
+  </g>
+
+  <!-- botão roxo de download -->
+  <circle cx="102" cy="102" r="24" fill="#8250df" stroke="#ffffff" stroke-width="5"/>
+  <path d="M102 90v18M93.5 100l8.5 8.5 8.5-8.5M92.5 115h19" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
