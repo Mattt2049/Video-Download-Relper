@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="How it works: 1. Play the video. 2. The extension finds it (HLS, DASH, Vimeo, MP4). 3. Pick the quality. 4. MP4 saved on your computer.">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a371f7"/>
+    </marker>
+  </defs>
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <!-- ligações -->
+    <g stroke="#a371f7" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" marker-end="url(#seta)">
+      <path d="M262 100H330"/><path d="M562 100H630"/><path d="M862 100H930"/>
+    </g>
+
+    <!-- 1 -->
+    <g transform="translate(30 20)">
+      <rect width="232" height="160" rx="20" fill="#1e1730" stroke="#3d2a66"/>
+      <circle cx="116" cy="70" r="36" fill="#8250df"/>
+      <path d="M106 52v36l30-18z" fill="#ffffff"/>
+      <text x="116" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#f0f6fc">Play the video</text>
+    </g>
+    <!-- 2 -->
+    <g transform="translate(330 20)">
+      <rect width="232" height="160" rx="20" fill="#1e1730" stroke="#3d2a66"/>
+      <circle cx="116" cy="70" r="36" fill="#8250df"/>
+      <circle cx="111" cy="65" r="15" fill="none" stroke="#ffffff" stroke-width="6"/>
+      <path d="M122 76l14 14" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+      <text x="116" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#f0f6fc">It finds the stream</text>
+    </g>
+    <!-- 3 -->
+    <g transform="translate(630 20)">
+      <rect width="232" height="160" rx="20" fill="#1e1730" stroke="#3d2a66"/>
+      <circle cx="116" cy="70" r="36" fill="#8250df"/>
+      <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+        <path d="M96 58h40M96 70h40M96 82h40" opacity="0.55"/>
+      </g>
+      <circle cx="122" cy="58" r="6" fill="#ffffff"/><circle cx="106" cy="70" r="6" fill="#ffffff"/><circle cx="128" cy="82" r="6" fill="#ffffff"/>
+      <text x="116" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#f0f6fc">Pick the quality</text>
+    </g>
+    <!-- 4 -->
+    <g transform="translate(930 20)">
+      <rect width="232" height="160" rx="20" fill="#8250df"/>
+      <circle cx="116" cy="70" r="36" fill="#ffffff"/>
+      <path d="M116 50v26M104 66l12 12 12-12M100 88h32" fill="none" stroke="#8250df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="116" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">MP4 on your computer</text>
+    </g>
+
+    <!-- legendas -->
+    <g font-size="15" fill="#9198a1" text-anchor="middle">
+      <text x="146" y="212">On most video sites</text>
+      <text x="446" y="212">HLS · DASH · Vimeo · MP4</text>
+      <text x="746" y="212">240p up to the best available</text>
+      <text x="1046" y="212">Video + audio in one file</text>
+    </g>
+  </g>
+</svg>

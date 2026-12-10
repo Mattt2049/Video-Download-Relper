@@ -1,76 +1,194 @@
-# Video-Download-Relper
+<div align="center">
 
-**Baixe vídeos da maioria dos sites direto no Chrome. Grátis, sem limites e sem cadastro.**
+<sub>🇧🇷 <a href="docs/README.pt-BR.md"><b>Leia em português</b></a></sub>
 
-Deu play, clicou, baixou. A extensão encontra o vídeo da página e salva em MP4 no seu computador,
-na qualidade que você escolher.
+<br><br>
 
-*Free, open-source Chrome extension to download videos as MP4 (HLS/m3u8, DASH, Vimeo). No limits, no account.*
+<img src="docs/assets/hero.svg" alt="Video-Download-Relper: download videos from websites as MP4, right in Chrome. HLS, DASH, Vimeo and MP4. Free, open source, no limits." width="100%">
 
-## Por que usar
+<br><br>
 
-- **100% grátis.** Sem plano pago, sem assinatura, sem limite de downloads
-- **Simples.** Um clique no ícone e o vídeo aparece com título, capa e duração
-- **Você escolhe a qualidade.** Da menor à maior que o site oferecer, com o tamanho do arquivo antes de baixar
-- **Vídeo com som, num arquivo só.** Mesmo quando o site separa imagem e áudio
-- **Só o áudio, se preferir.** Salve em M4A para ouvir depois
-- **Não perde o download.** Se o Chrome fechar, ele continua de onde parou
-- **Privado.** Nada passa por servidores de terceiros. Tudo acontece no seu navegador
+**Hit play, click the icon, get an MP4.**<br>
+A free, open-source Chrome extension that finds the video on the page and saves it to your computer,<br>
+in the quality you choose. No account, no paywall, no download limits.
 
-Funciona com vídeos comuns (MP4), com os vídeos "em pedaços" usados pela maioria dos sites
-(HLS `.m3u8` e DASH) e com vídeos do Vimeo dentro de outras páginas.
+<br>
 
-## Instale em 1 minuto
+[![Download ZIP](https://img.shields.io/badge/Download-ZIP-8250df?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=2a1458)](https://github.com/Mattt2049/Video-Download-Relper/archive/refs/heads/main.zip)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-6639ba?style=for-the-badge&labelColor=2a1458)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest_V3-a371f7?style=for-the-badge&labelColor=2a1458)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
 
-1. Clique no botão verde **Code → Download ZIP** e descompacte o arquivo
-2. No Chrome, abra `chrome://extensions` e ligue o **Modo do desenvolvedor**
-3. Clique em **Carregar sem compactação** e escolha a pasta descompactada
-4. Abra um vídeo, dê play e clique no ícone roxo
+[Install](#install-in-one-minute) · [Features](#why-people-use-it) · [FAQ](#faq) · [How it works inside](LEIA-ME.md)
 
-## Perguntas frequentes
+</div>
 
-**É grátis mesmo?**
-Sim, e vai continuar sendo. O código é aberto (open source), então qualquer pessoa pode ver como
-funciona.
+<br>
 
-**Tem limite de downloads?**
-Não. Baixe quantos vídeos quiser.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.png">
+    <img src="docs/assets/panel-light.png" alt="The extension panel listing three videos found on a page, each with its thumbnail, title, duration, quality picker and a purple Download button." width="440">
+  </picture>
+</p>
+<p align="center"><sub>Every video on the page, with its real title, thumbnail and length. The interface is in Portuguese.</sub></p>
 
-**Preciso criar conta ou instalar outro programa?**
-Não. A extensão já vem com tudo o que precisa.
+## How it works
 
-**O vídeo baixou sem som. E agora?**
-A extensão junta imagem e som sozinha. Se mesmo assim vier mudo,
-[conte pra gente](https://github.com/Mattt2049/Video-Download-Relper/issues) em qual site aconteceu.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+    <img src="docs/assets/how-it-works-light.svg" alt="1. Play the video. 2. The extension finds the stream (HLS, DASH, Vimeo or MP4). 3. Pick the quality. 4. The MP4 lands on your computer, with video and audio in one file." width="100%">
+  </picture>
+</p>
 
-**Baixa Netflix, Prime Video ou Disney+?**
-Não. Esses serviços protegem os vídeos contra cópia, e a extensão respeita essa proteção.
+## Why people use it
 
-**Baixa live?**
-Ainda não. Só vídeos completos.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-**Por que o download está demorando?**
-A extensão usa toda a velocidade da sua internet. O painel mostra a velocidade e quanto tempo falta.
+**Free, for real**<br>
+No premium plan, no subscription, no daily cap. Download as many videos as you like.
 
-**É seguro?**
-Sim. A extensão não coleta dados e não envia nada para lugar nenhum. Como o código é aberto, dá para
-conferir.
+</td>
+<td width="33%" valign="top">
 
-## De onde veio
+**Works with streams**<br>
+Grabs the "chunked" videos most sites use (HLS `.m3u8`, DASH `.mpd`) and Vimeo players embedded in other pages.
 
-Eu procurava uma extensão open source no estilo do
-[Video DownloadHelper](https://www.downloadhelper.net/) e não encontrei. Então fiz a minha, do zero.
-Ela é inspirada no jeito de usar dele, mas o código é próprio, e o projeto não tem vínculo com o
-Video DownloadHelper.
+</td>
+<td width="33%" valign="top">
 
-Quer entender como ela funciona por dentro? O [LEIA-ME.md](LEIA-ME.md) explica tudo, em português.
+**Sound included**<br>
+When a site sends picture and audio separately, it joins them into a single MP4.
 
-## Use com responsabilidade
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-Baixe apenas o que você tem direito de guardar: seus vídeos, conteúdo liberado pelo autor ou aulas
-que permitem assistir offline.
+**Your quality, your way**<br>
+See the file size before you download, and set a favorite quality with the ★ button.
 
-## Licença
+</td>
+<td valign="top">
 
-Código aberto sob a [GPL-3.0](LICENSE). Inclui o FFmpeg e o ffmpeg.wasm; detalhes em
-[lib/LICENCAS.md](lib/LICENCAS.md).
+**Never lose a download**<br>
+A queue with speed and time left. If Chrome closes, it picks up where it stopped.
+
+</td>
+<td valign="top">
+
+**Private by design**<br>
+Everything runs in your browser. No servers, no tracking, no data sent anywhere.
+
+</td>
+</tr>
+</table>
+
+Also: audio-only download (M4A), popup or side panel, light and dark themes, purple, green or blue
+accent, download history and a right-click menu.
+
+## Install in one minute
+
+The extension is not on the Chrome Web Store yet, so you load it by hand:
+
+1. **[Download the ZIP](https://github.com/Mattt2049/Video-Download-Relper/archive/refs/heads/main.zip)** and unzip it
+2. Open `chrome://extensions` and turn on **Developer mode** (top right)
+3. Click **Load unpacked** and pick the unzipped folder
+4. Open a page with a video, press play and click the purple icon
+
+Built and tested on Chrome. It should also work on other Chromium browsers, such as Edge and Brave.
+
+## FAQ
+
+<details>
+<summary><b>Is it really free?</b></summary>
+<br>
+Yes, and it will stay that way. The code is open source, so anyone can read exactly what it does.
+</details>
+
+<details>
+<summary><b>How do I download an <code>.m3u8</code> (HLS) video as MP4?</b></summary>
+<br>
+Open the page, press play and click the extension icon. It finds the <code>.m3u8</code> playlist,
+downloads every piece and hands you a single MP4. No links to copy, no command line.
+</details>
+
+<details>
+<summary><b>Can it download Vimeo videos embedded in other websites?</b></summary>
+<br>
+Yes. When a Vimeo player sits inside a page (an online course or a blog, for example), the extension
+shows the video with its title and thumbnail and joins the audio, which Vimeo sends separately.
+</details>
+
+<details>
+<summary><b>My video has no sound. What now?</b></summary>
+<br>
+The extension joins picture and sound on its own. If it still comes out silent,
+<a href="https://github.com/Mattt2049/Video-Download-Relper/issues">open an issue</a> and tell us
+which site it happened on.
+</details>
+
+<details>
+<summary><b>Do I need FFmpeg or any other program?</b></summary>
+<br>
+No. FFmpeg comes built in, compiled to WebAssembly, and runs inside the browser.
+</details>
+
+<details>
+<summary><b>Does it download Netflix, Prime Video or Disney+?</b></summary>
+<br>
+No. Those services protect their videos with DRM, and the extension respects that protection.
+</details>
+
+<details>
+<summary><b>Does it record live streams?</b></summary>
+<br>
+Not yet. It downloads videos that are already complete.
+</details>
+
+<details>
+<summary><b>Why is my download slow?</b></summary>
+<br>
+It downloads 6 pieces at a time and usually uses your full internet speed. The panel shows the real
+speed (MB/s) and the time left, so you can compare it with your connection.
+</details>
+
+<details>
+<summary><b>Is there a size limit?</b></summary>
+<br>
+Not for downloading. Above roughly 1.5 GB, the in-browser FFmpeg can't do the final merge, so video
+and audio are saved as two separate files.
+</details>
+
+## Where it came from
+
+I was looking for an open-source extension in the style of
+[Video DownloadHelper](https://www.downloadhelper.net/) and couldn't find one that handled streams,
+stayed free and didn't need a separate program installed. So I built my own, from scratch. It is
+inspired by how Video DownloadHelper works for the user, but the code is entirely original, and this
+project has no affiliation with Video DownloadHelper or its authors.
+
+It started as a study project, so the code is commented (in Portuguese) for anyone who wants to learn
+how a Manifest V3 video downloader works. [LEIA-ME.md](LEIA-ME.md) walks through every file.
+
+## Use it responsibly
+
+Only download what you have the right to keep: your own videos, content the author allows you to save,
+or courses that permit offline viewing. Respect copyright and each site's terms of use.
+
+## Contributing
+
+Found a site that doesn't work, or have an idea?
+[Open an issue](https://github.com/Mattt2049/Video-Download-Relper/issues). Pull requests are welcome.
+
+## License
+
+[GPL-3.0](LICENSE). Bundles FFmpeg (`@ffmpeg/core`, GPL-2.0-or-later) and ffmpeg.wasm (MIT); versions
+and source links are in [lib/LICENCAS.md](lib/LICENCAS.md).
+
+<div align="center">
+<br>
+<sub>Made in Brazil 🇧🇷 · If it saved you time, a ⭐ helps other people find it.</sub>
+</div>
